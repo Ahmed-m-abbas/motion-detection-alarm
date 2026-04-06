@@ -1,0 +1,41 @@
+Motion Detection Alarm System | Python OpenCV
+
+In this video, I'll show you how to build a motion detection alarm system using Python and OpenCV — detecting and highlighting moving objects in video with bounding boxes and contour outlines.
+
+We use frame differencing with an adaptive background model, Gaussian blur for noise reduction, and contour analysis to identify motion regions.
+
+What you'll learn:
+• Use absolute frame differencing to detect changes
+• Apply Gaussian blur to reduce noise
+• Threshold and dilate difference images
+• Find and filter contours by area
+• Draw bounding boxes and contour outlines on motion
+• Calculate motion area percentage
+• Implement adaptive background updating
+• Display alarm status and motion metrics
+
+Tech used: Python, OpenCV, NumPy
+
+Full source code:
+https://github.com/Ahmed-m-abbas/motion-detection-alarm
+
+Timestamps:
+0:00 - Introduction
+0:12 - Importing libraries
+0:22 - Opening video and setting up output
+0:38 - Motion detection parameters
+0:52 - Reading reference background frame
+1:06 - Frame differencing and thresholding
+1:24 - Finding contours and filtering
+1:40 - Drawing bounding boxes and contours
+1:56 - Motion percentage calculation
+2:10 - Alarm status display
+2:26 - Adaptive background updating
+2:38 - Running the script
+2:50 - Viewing the result
+
+Subscribe for more Python & Computer Vision projects!
+
+#Python #OpenCV #MotionDetection #ComputerVision #Tutorial #Coding #Programming #SecurityCamera #AlarmSystem
+
+Tags: python, opencv, motion detection, alarm system, computer vision, security camera, frame differencing, contour detection, python tutorial, DIY
