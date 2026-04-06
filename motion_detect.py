@@ -16,10 +16,10 @@ output = cv2.VideoWriter(
 )
 
 # Motion detection parameters
-MIN_CONTOUR_AREA = 3000     # minimum area to count as motion
-BLUR_KERNEL = (21, 21)      # Gaussian blur size
-THRESHOLD_VALUE = 30        # difference threshold
-ALARM_COOLDOWN = 2.0        # seconds between alarm triggers
+MIN_CONTOUR_AREA = 1500     # minimum area to count as motion
+BLUR_KERNEL = (15, 15)      # Gaussian blur size
+THRESHOLD_VALUE = 25        # difference threshold
+MORPH_KERNEL = cv2.getStructuringElement(cv2.MORPH_RECT, (5, 5))
 
 # Read first frame as reference background
 ret, first_frame = video.read()
@@ -53,8 +53,9 @@ while True:
     # Threshold the difference
     thresh = cv2.threshold(delta, THRESHOLD_VALUE, 255, cv2.THRESH_BINARY)[1]
 
-    # Dilate to fill gaps
-    thresh = cv2.dilate(thresh, None, iterations=3)
+    # Morphological close to merge nearby regions, then dilate
+    thresh = cv2.morphologyEx(thresh, cv2.MORPH_CLOSE, MORPH_KERNEL, iterations=2)
+    thresh = cv2.dilate(thresh, MORPH_KERNEL, iterations=3)
 
     # Find contours of moving regions
     contours, _ = cv2.findContours(
@@ -72,12 +73,17 @@ while True:
         motion_detected = True
         total_motion_area += area
 
-        # Draw bounding box around motion
+        # Draw bounding box with padding around motion
         x, y, w, h = cv2.boundingRect(contour)
-        cv2.rectangle(frame, (x, y), (x + w, y + h), (0, 0, 255), 2)
+        pad = 10
+        x1 = max(0, x - pad)
+        y1 = max(0, y - pad)
+        x2 = min(width, x + w + pad)
+        y2 = min(height, y + h + pad)
+        cv2.rectangle(frame, (x1, y1), (x2, y2), (0, 0, 255), 3)
 
         # Draw contour outline
-        cv2.drawContours(frame, [contour], -1, (0, 255, 0), 1)
+        cv2.drawContours(frame, [contour], -1, (0, 255, 0), 2)
 
     # Calculate motion percentage
     motion_pct = (total_motion_area / (width * height)) * 100
@@ -130,7 +136,7 @@ while True:
     print(f"Frame {frame_count} - Motion: {motion_pct:.1f}%{flag}")
 
     # Update reference frame slowly (adaptive background)
-    ref_gray = cv2.addWeighted(ref_gray, 0.95, gray, 0.05, 0)
+    ref_gray = cv2.addWeighted(ref_gray, 0.97, gray, 0.03, 0)
 
 video.release()
 output.release()
